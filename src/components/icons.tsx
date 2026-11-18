@@ -1,5 +1,3 @@
-import type { ProductCategory } from "@/data/products";
-
 type IconProps = {
   className?: string;
 };
@@ -153,73 +151,50 @@ export function ChatIcon({ className }: IconProps) {
 export function CategoryIcon({
   category,
   className,
-}: IconProps & { category: ProductCategory }) {
-  switch (category) {
-    case "Tecnología":
-      return (
-        <svg
-          aria-hidden="true"
-          className={className}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          viewBox="0 0 24 24"
-        >
+}: IconProps & { category: string }) {
+  const value = category.toLowerCase();
+  const kind = /belleza|corporal|perfumeria|facial/.test(value)
+    ? "beauty"
+    : /hogar|electrodomestico|herramienta|lampara/.test(value)
+      ? "home"
+      : /sonido|celular|accesorio|maquina|barberia/.test(value)
+        ? "tech"
+        : "bag";
+
+  return (
+    <svg
+      aria-hidden="true"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      viewBox="0 0 24 24"
+    >
+      {kind === "tech" ? (
+        <>
           <rect x="3" y="4" width="18" height="12" rx="2" />
           <path d="M8 20h8M12 16v4M7 9h6M7 12h4" />
-        </svg>
-      );
-    case "Hogar":
-      return (
-        <svg
-          aria-hidden="true"
-          className={className}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          viewBox="0 0 24 24"
-        >
+        </>
+      ) : kind === "home" ? (
+        <>
           <path d="m4 11 8-7 8 7" />
           <path d="M6.5 9.5V20h11V9.5" />
           <path d="M10 20v-5h4v5" />
-        </svg>
-      );
-    case "Moda":
-      return (
-        <svg
-          aria-hidden="true"
-          className={className}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          viewBox="0 0 24 24"
-        >
+        </>
+      ) : kind === "beauty" ? (
+        <>
+          <path d="M12 3.5s5.5 6.2 5.5 10.5a5.5 5.5 0 1 1-11 0C6.5 9.7 12 3.5 12 3.5Z" />
+          <path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5" />
+        </>
+      ) : (
+        <>
           <path d="M5 8h14l-1.1 11.2a2 2 0 0 1-2 1.8H8.1a2 2 0 0 1-2-1.8L5 8Z" />
           <path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8" />
           <path d="M9 12v3M15 12v3" />
-        </svg>
-      );
-    case "Belleza":
-      return (
-        <svg
-          aria-hidden="true"
-          className={className}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          viewBox="0 0 24 24"
-        >
-          <path d="M12 3.5s5.5 6.2 5.5 10.5a5.5 5.5 0 1 1-11 0C6.5 9.7 12 3.5 12 3.5Z" />
-          <path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5" />
-        </svg>
-      );
-  }
+        </>
+      )}
+    </svg>
+  );
 }

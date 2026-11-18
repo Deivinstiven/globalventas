@@ -6,9 +6,15 @@ import { ProductVisual } from "./product-visual";
 
 type StorefrontHeroProps = {
   featuredProduct: Product;
+  productCount: number;
+  categoryCount: number;
 };
 
-export function StorefrontHero({ featuredProduct }: StorefrontHeroProps) {
+export function StorefrontHero({
+  featuredProduct,
+  productCount,
+  categoryCount,
+}: StorefrontHeroProps) {
   return (
     <section id="inicio" className="relative scroll-mt-24 overflow-hidden bg-slate-950 text-white">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,.38),transparent_34%),radial-gradient(circle_at_bottom_right,rgba(16,185,129,.24),transparent_34%)]" />
@@ -50,13 +56,13 @@ export function StorefrontHero({ featuredProduct }: StorefrontHeroProps) {
               <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
                 Productos
               </dt>
-              <dd className="mt-2 text-2xl font-bold">12</dd>
+              <dd className="mt-2 text-2xl font-bold">{productCount}</dd>
             </div>
             <div>
               <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
                 Categorías
               </dt>
-              <dd className="mt-2 text-2xl font-bold">4</dd>
+              <dd className="mt-2 text-2xl font-bold">{categoryCount}</dd>
             </div>
             <div>
               <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">

@@ -46,7 +46,11 @@ export default function Home() {
       <SiteHeader />
 
       <main className="flex-1">
-        <StorefrontHero featuredProduct={featuredProduct} />
+        <StorefrontHero
+          featuredProduct={featuredProduct}
+          productCount={products.length}
+          categoryCount={PRODUCT_CATEGORIES.length}
+        />
 
         <section id="beneficios" className="scroll-mt-24 bg-white py-16 lg:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -93,15 +97,15 @@ export default function Home() {
                     Catálogo multiproducto
                   </p>
                   <span className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800">
-                    Datos de muestra
+                    Catálogo de referencia
                   </span>
                 </div>
                 <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
                   Explora productos para cada ocasión.
                 </h2>
                 <p className="mt-4 text-lg leading-8 text-slate-600">
-                  Filtra por categoría para revisar cómo se vería un catálogo real con
-                  inventario inicial en tecnología, hogar, moda y belleza.
+                  Filtra por categoría para recorrer una muestra del catálogo con
+                  productos de hogar, electrodomésticos, sonido, celulares, belleza y más.
                 </p>
               </div>
               <Link

@@ -4,6 +4,8 @@ import { CartIcon } from "./icons";
 import { ProductVisual } from "./product-visual";
 
 export function ProductCard({ product }: { product: Product }) {
+  const meta = product.sku ? `Ref. ${product.sku}` : "";
+
   return (
     <article
       id={product.id}
@@ -15,13 +17,18 @@ export function ProductCard({ product }: { product: Product }) {
           <span className="text-xs font-semibold uppercase tracking-[0.14em] text-indigo-600">
             {product.category}
           </span>
-          <span className="text-sm font-semibold text-slate-900">
-            <span className="text-amber-500">★</span> {product.rating.toFixed(1)}
+          <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+            COP
           </span>
         </div>
         <h3 className="mt-3 text-lg font-semibold leading-7 text-slate-950">
           {product.name}
         </h3>
+        {meta ? (
+          <p className="mt-1 text-xs font-semibold uppercase tracking-[0.12em] text-slate-400">
+            {meta}
+          </p>
+        ) : null}
         <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-600">
           {product.description}
         </p>
@@ -46,9 +53,6 @@ export function ProductCard({ product }: { product: Product }) {
               Agregar
             </button>
           </div>
-          <p className="mt-3 text-xs text-slate-400">
-            {product.reviews} reseñas de muestra
-          </p>
         </div>
       </div>
     </article>
