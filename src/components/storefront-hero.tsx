@@ -99,7 +99,9 @@ export function StorefrontHero({
                     Precio
                   </p>
                   <p className="mt-1 text-lg font-bold text-white">
-                    {formatCOP(featuredProduct.price)}
+                    {featuredProduct.price != null
+                      ? formatCOP(featuredProduct.price)
+                      : "Consultar precio"}
                   </p>
                 </div>
               </div>
