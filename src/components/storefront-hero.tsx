@@ -3,7 +3,6 @@ import type { Product } from "@/data/products";
 import { formatCOP } from "@/lib/format";
 import { SparklesIcon, TruckIcon } from "./icons";
 import { ProductVisual } from "./product-visual";
-import { ShareCatalogButton } from "./share-catalog-button";
 
 type StorefrontHeroProps = {
   featuredProduct: Product;
@@ -50,11 +49,6 @@ export function StorefrontHero({
             >
               Ver beneficios
             </Link>
-            <ShareCatalogButton
-              label="Compartir catálogo"
-              iconClassName="h-5 w-5"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-emerald-500 px-6 text-sm font-bold text-white transition hover:bg-emerald-600"
-            />
           </div>
 
           <dl className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-white/10 pt-6">

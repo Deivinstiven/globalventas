@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useState } from "react";
 import { CloseIcon, MenuIcon, StorefrontIcon } from "./icons";
-import { ShareCatalogButton } from "./share-catalog-button";
 
 const navigation = [
   { label: "Inicio", href: "#inicio" },
@@ -48,7 +47,6 @@ export function SiteHeader() {
           <span className="hidden rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-600 lg:inline-flex">
             Catálogo · Colombia
           </span>
-          <ShareCatalogButton className="grid h-10 w-10 place-items-center rounded-full bg-emerald-500 text-white transition hover:bg-emerald-600" />
           <button
             type="button"
             onClick={() => setIsOpen((open) => !open)}
