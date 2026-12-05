@@ -1,7 +1,7 @@
 import type { Product } from "@/data/products";
 
-// TODO: reemplazar por el número real de WhatsApp de la tienda (formato internacional, sin + ni espacios).
-export const WHATSAPP_NUMBER = "573001234567";
+// Número de WhatsApp de la tienda en formato internacional, solo dígitos (wa.me).
+export const WHATSAPP_NUMBER = "573217303174";
 
 export function whatsappUrl(
   product: Pick<Product, "name" | "sku" | "category">,

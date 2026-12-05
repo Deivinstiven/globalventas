@@ -61,7 +61,7 @@ export function SiteFooter() {
           </h2>
           <ul className="mt-4 space-y-3 text-sm text-slate-400">
             <li>Colombia</li>
-            <li>WhatsApp: +57 300 123 4567</li>
+            <li>WhatsApp: +57 321 7303174</li>
             <li>Atención en español</li>
           </ul>
         </div>
