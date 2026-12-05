@@ -1,6 +1,15 @@
 import Link from "next/link";
 import { StorefrontIcon } from "./icons";
 
+const footerCategories = [
+  "Celulares",
+  "Electrodomésticos",
+  "Sonido",
+  "Belleza",
+  "Hogar",
+  "Accesorios",
+];
+
 export function SiteFooter() {
   return (
     <footer className="bg-slate-950 text-slate-300">
@@ -15,17 +24,17 @@ export function SiteFooter() {
             </span>
           </Link>
           <p className="mt-4 max-w-xs text-sm leading-6 text-slate-400">
-            Tienda propia para Colombia con catálogo inicial, precios en COP y una
-            experiencia visual pensada para comercio electrónico.
+            Catálogo de productos GlobalVentas para Colombia: precios en COP,
+            fotos de referencia y atención directa por WhatsApp.
           </p>
         </div>
 
         <div>
           <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-white">
-            Tienda
+            Catálogo
           </h2>
           <ul className="mt-4 space-y-3 text-sm">
-            <li><Link className="transition hover:text-white" href="#catalogo">Catálogo</Link></li>
+            <li><Link className="transition hover:text-white" href="#catalogo">Todos los productos</Link></li>
             <li><Link className="transition hover:text-white" href="#beneficios">Beneficios</Link></li>
             <li><Link className="transition hover:text-white" href="#contacto">Contacto</Link></li>
           </ul>
@@ -36,10 +45,13 @@ export function SiteFooter() {
             Categorías
           </h2>
           <ul className="mt-4 space-y-3 text-sm">
-            <li><Link className="transition hover:text-white" href="#catalogo">Tecnología</Link></li>
-            <li><Link className="transition hover:text-white" href="#catalogo">Hogar</Link></li>
-            <li><Link className="transition hover:text-white" href="#catalogo">Moda</Link></li>
-            <li><Link className="transition hover:text-white" href="#catalogo">Belleza</Link></li>
+            {footerCategories.map((category) => (
+              <li key={category}>
+                <Link className="transition hover:text-white" href="#catalogo">
+                  {category}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
 
@@ -49,8 +61,8 @@ export function SiteFooter() {
           </h2>
           <ul className="mt-4 space-y-3 text-sm text-slate-400">
             <li>Colombia</li>
-            <li>hola@globalventas.example</li>
-            <li>+57 601 555 0100</li>
+            <li>WhatsApp: +57 300 123 4567</li>
+            <li>Atención en español</li>
           </ul>
         </div>
       </div>
@@ -58,7 +70,7 @@ export function SiteFooter() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <p>© 2026 GlobalVentas. Todos los derechos reservados.</p>
-          <p>Contenido de demostración · Precios en COP · Colombia</p>
+          <p>Catálogo en COP · Colombia</p>
         </div>
       </div>
     </footer>

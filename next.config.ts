@@ -16,6 +16,16 @@ const nextConfig: NextConfig = {
         hostname: "images-cdn.kyte.site",
         pathname: "/v0/b/kyte-7c484.appspot.com/o/**",
       },
+      {
+        protocol: "https",
+        hostname: "thumb.wikimedia.org",
+        pathname: "/wikipedia/commons/**",
+      },
+      {
+        protocol: "https",
+        hostname: "upload.wikimedia.org",
+        pathname: "/wikipedia/commons/**",
+      },
     ],
   },
   turbopack: {

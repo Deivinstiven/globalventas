@@ -1,5 +1,6 @@
 import { CatalogBrowser } from "@/components/catalog-browser";
 import { ChatIcon, ShieldCheckIcon, SparklesIcon, TruckIcon } from "@/components/icons";
+import { ShareCatalogButton } from "@/components/share-catalog-button";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { StorefrontHero } from "@/components/storefront-hero";
@@ -13,22 +14,22 @@ export default function Home() {
     {
       icon: <SparklesIcon className="h-6 w-6" />,
       title: "Precios claros en COP",
-      description: "Valores locales y formato de moneda colombiano para una compra transparente.",
+      description: "Valores locales y formato de moneda colombiano para una consulta transparente.",
+    },
+    {
+      icon: <ChatIcon className="h-6 w-6" />,
+      title: "Asesoría por WhatsApp",
+      description: "Cada producto se puede consultar directo por WhatsApp para confirmar precio y disponibilidad.",
     },
     {
       icon: <TruckIcon className="h-6 w-6" />,
       title: "Envíos a toda Colombia",
-      description: "Una propuesta comercial preparada para compradores en todo el país.",
+      description: "Una propuesta comercial preparada para clientes en todo el país.",
     },
     {
       icon: <ShieldCheckIcon className="h-6 w-6" />,
-      title: "Compra protegida",
-      description: "Información visible, catálogo organizado y proceso pensado para confianza.",
-    },
-    {
-      icon: <ChatIcon className="h-6 w-6" />,
-      title: "Atención en español",
-      description: "Soporte cercano para resolver dudas antes y después de comprar.",
+      title: "Catálogo siempre actualizado",
+      description: "Información visible y organizada para que el cliente encuentre lo que busca.",
     },
   ];
 
@@ -38,7 +39,7 @@ export default function Home() {
         <div className="mx-auto flex max-w-7xl items-center justify-center gap-2 px-4 py-2.5 text-center text-xs font-medium sm:px-6 lg:px-8">
           <TruckIcon className="h-4 w-4 shrink-0 text-emerald-400" />
           <span>
-            Tienda propia para Colombia · Precios en COP · Contenido de demostración
+            Catálogo GlobalVentas · Precios en COP · Colombia
           </span>
         </div>
       </div>
@@ -59,11 +60,11 @@ export default function Home() {
                 Por qué GlobalVentas
               </p>
               <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
-                Comercio electrónico con una experiencia local.
+                Un catálogo pensado para compradores colombianos.
               </h2>
               <p className="mt-4 text-lg leading-8 text-slate-600">
-                La página inicial está diseñada para mostrar productos, categorías y
-                precios en COP con una estética profesional y responsive.
+                Explora productos organizados por categoría, con precios en COP y
+                consulta directa por WhatsApp.
               </p>
             </div>
 
@@ -96,24 +97,23 @@ export default function Home() {
                   <p className="text-sm font-semibold uppercase tracking-[0.16em] text-indigo-600">
                     Catálogo multiproducto
                   </p>
-                  <span className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800">
-                    Catálogo de referencia
+                  <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
+                    Catálogo actualizado
                   </span>
                 </div>
                 <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
                   Explora productos para cada ocasión.
                 </h2>
                 <p className="mt-4 text-lg leading-8 text-slate-600">
-                  Filtra por categoría para recorrer una muestra del catálogo con
-                  productos de hogar, electrodomésticos, sonido, celulares, belleza y más.
+                  Filtra por categoría para recorrer el catálogo completo:
+                  celulares, electrodomésticos, sonido, belleza y mucho más.
                 </p>
               </div>
-              <Link
-                href="#contacto"
-                className="inline-flex h-11 items-center justify-center rounded-full border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-700 transition hover:border-indigo-300 hover:text-indigo-700"
-              >
-                Contactar para catálogo real
-              </Link>
+              <ShareCatalogButton
+                label="Compartir catálogo"
+                iconClassName="h-4 w-4"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-emerald-300 bg-emerald-50 px-5 text-sm font-semibold text-emerald-700 transition hover:border-emerald-400 hover:bg-emerald-100"
+              />
             </div>
 
             <div className="mt-10">
@@ -130,20 +130,27 @@ export default function Home() {
               <div className="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
                 <div>
                   <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-                    ¿Listo para convertir esta base en tu tienda?
+                    ¿No encuentras lo que buscas?
                   </h2>
                   <p className="mt-4 max-w-2xl text-lg leading-8 text-indigo-100">
-                    Esta vista inicial ya incluye estructura responsive, catálogo de
-                    muestra y precios en COP. El siguiente paso puede ser conectar
-                    inventario real y preparar el flujo comercial.
+                    Escríbenos por WhatsApp y te asesoramos con disponibilidad,
+                    precios y envíos a toda Colombia. También puedes compartir el
+                    catálogo completo con quien lo necesite.
                   </p>
                 </div>
-                <Link
-                  href="#catalogo"
-                  className="inline-flex h-12 items-center justify-center rounded-full bg-white px-6 text-sm font-bold text-slate-950 transition hover:bg-indigo-100"
-                >
-                  Volver al catálogo
-                </Link>
+                <div className="flex flex-col gap-3 sm:flex-row">
+                  <ShareCatalogButton
+                    label="Compartir por WhatsApp"
+                    iconClassName="h-5 w-5"
+                    className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-emerald-400 px-6 text-sm font-bold text-slate-950 transition hover:bg-emerald-300"
+                  />
+                  <Link
+                    href="#catalogo"
+                    className="inline-flex h-12 items-center justify-center rounded-full border border-white/30 px-6 text-sm font-bold text-white transition hover:border-white/60 hover:bg-white/10"
+                  >
+                    Volver al catálogo
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

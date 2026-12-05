@@ -1,7 +1,7 @@
 import type { Product } from "@/data/products";
 import { formatCOP } from "@/lib/format";
 import { whatsappUrl } from "@/lib/whatsapp";
-import { CartIcon, ChatIcon } from "./icons";
+import { WhatsAppIcon } from "./icons";
 import { ProductVisual } from "./product-visual";
 
 export function ProductCard({ product }: { product: Product }) {
@@ -58,30 +58,34 @@ export function ProductCard({ product }: { product: Product }) {
                 aria-label={`Consultar ${product.name} por WhatsApp`}
                 className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
               >
-                <ChatIcon className="h-4 w-4" />
+                <WhatsAppIcon className="h-4 w-4" />
                 WhatsApp
               </a>
             </div>
           ) : (
-            <div className="flex items-end justify-between gap-3">
-              <div>
-                <p className="text-xl font-bold tracking-tight text-slate-950">
-                  {formatCOP(product.price ?? 0)}
-                </p>
-                {product.oldPrice ? (
-                  <p className="mt-1 text-sm text-slate-400 line-through">
-                    {formatCOP(product.oldPrice)}
+            <div className="space-y-3">
+              <div className="flex items-end justify-between gap-3">
+                <div>
+                  <p className="text-xl font-bold tracking-tight text-slate-950">
+                    {formatCOP(product.price ?? 0)}
                   </p>
-                ) : null}
+                  {product.oldPrice ? (
+                    <p className="mt-1 text-sm text-slate-400 line-through">
+                      {formatCOP(product.oldPrice)}
+                    </p>
+                  ) : null}
+                </div>
               </div>
-              <button
-                type="button"
-                aria-label={`Agregar ${product.name} al carrito`}
-                className="inline-flex items-center gap-2 rounded-full bg-slate-950 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+              <a
+                href={whatsappUrl(product)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Consultar ${product.name} por WhatsApp`}
+                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-emerald-500 text-sm font-semibold text-white transition hover:bg-emerald-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
               >
-                <CartIcon className="h-4 w-4" />
-                Agregar
-              </button>
+                <WhatsAppIcon className="h-4 w-4" />
+                Consultar por WhatsApp
+              </a>
             </div>
           )}
         </div>

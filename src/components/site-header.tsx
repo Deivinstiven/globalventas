@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { CartIcon, CloseIcon, MenuIcon, StorefrontIcon } from "./icons";
+import { CloseIcon, MenuIcon, StorefrontIcon } from "./icons";
+import { ShareCatalogButton } from "./share-catalog-button";
 
 const navigation = [
   { label: "Inicio", href: "#inicio" },
@@ -45,18 +46,9 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2">
           <span className="hidden rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-600 lg:inline-flex">
-            COP · Colombia
+            Catálogo · Colombia
           </span>
-          <button
-            type="button"
-            aria-label="Carrito de compras, 0 artículos"
-            className="relative grid h-10 w-10 place-items-center rounded-full border border-slate-200 text-slate-700 transition hover:border-indigo-300 hover:text-indigo-700"
-          >
-            <CartIcon className="h-5 w-5" />
-            <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-indigo-600 px-1 text-[11px] font-bold text-white">
-              0
-            </span>
-          </button>
+          <ShareCatalogButton className="grid h-10 w-10 place-items-center rounded-full bg-emerald-500 text-white transition hover:bg-emerald-600" />
           <button
             type="button"
             onClick={() => setIsOpen((open) => !open)}

@@ -54,7 +54,7 @@ export function CatalogBrowser({ products, categories }: CatalogBrowserProps) {
       </div>
 
       <p className="mt-6 text-sm text-slate-500" aria-live="polite">
-        Mostrando {visibleProducts.length} productos de muestra
+        Mostrando {visibleProducts.length} productos
       </p>
 
       <div className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">

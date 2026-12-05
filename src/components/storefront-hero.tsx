@@ -3,6 +3,7 @@ import type { Product } from "@/data/products";
 import { formatCOP } from "@/lib/format";
 import { SparklesIcon, TruckIcon } from "./icons";
 import { ProductVisual } from "./product-visual";
+import { ShareCatalogButton } from "./share-catalog-button";
 
 type StorefrontHeroProps = {
   featuredProduct: Product;
@@ -24,16 +25,16 @@ export function StorefrontHero({
         <div>
           <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-indigo-200">
             <SparklesIcon className="h-4 w-4" />
-            Tienda propia · Colombia
+            Catálogo · Colombia
           </div>
 
           <h1 className="mt-6 max-w-2xl text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-            Una tienda online clara, local y lista para crecer.
+            Un catálogo claro, local y siempre actualizado.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-8 text-slate-300">
-            GlobalVentas presenta su catálogo inicial con productos seleccionados,
-            precios en pesos colombianos y una experiencia visual profesional para
-            compradores de toda Colombia.
+            GlobalVentas presenta su catálogo de productos con precios en pesos
+            colombianos y atención directa por WhatsApp para clientes en toda
+            Colombia.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -49,6 +50,11 @@ export function StorefrontHero({
             >
               Ver beneficios
             </Link>
+            <ShareCatalogButton
+              label="Compartir catálogo"
+              iconClassName="h-5 w-5"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-emerald-500 px-6 text-sm font-bold text-white transition hover:bg-emerald-600"
+            />
           </div>
 
           <dl className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-white/10 pt-6">
