@@ -7,7 +7,7 @@ export function whatsappUrl(
   product: Pick<Product, "name" | "sku" | "category">,
 ): string {
   const ref = product.sku ? ` (ref. ${product.sku})` : "";
-  const text = `Hola, me interesa ${product.name}${ref} de la categoría ${product.category}. ¿Me confirmas precio y disponibilidad?`;
+  const text = `Hola, me interesa ${product.name}${ref}. Quiero consultar precio y disponibilidad. ¿Me pueden ayudar con la compra?`;
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 }
 

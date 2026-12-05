@@ -1,6 +1,5 @@
 import { CatalogBrowser } from "@/components/catalog-browser";
 import { ChatIcon, ShieldCheckIcon, SparklesIcon, TruckIcon } from "@/components/icons";
-import { ShareCatalogButton } from "@/components/share-catalog-button";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { StorefrontHero } from "@/components/storefront-hero";
@@ -109,11 +108,6 @@ export default function Home() {
                   celulares, electrodomésticos, sonido, belleza y mucho más.
                 </p>
               </div>
-              <ShareCatalogButton
-                label="Compartir catálogo"
-                iconClassName="h-4 w-4"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-emerald-300 bg-emerald-50 px-5 text-sm font-semibold text-emerald-700 transition hover:border-emerald-400 hover:bg-emerald-100"
-              />
             </div>
 
             <div className="mt-10">
@@ -134,16 +128,10 @@ export default function Home() {
                   </h2>
                   <p className="mt-4 max-w-2xl text-lg leading-8 text-indigo-100">
                     Escríbenos por WhatsApp y te asesoramos con disponibilidad,
-                    precios y envíos a toda Colombia. También puedes compartir el
-                    catálogo completo con quien lo necesite.
+                    precios y envíos a toda Colombia.
                   </p>
                 </div>
                 <div className="flex flex-col gap-3 sm:flex-row">
-                  <ShareCatalogButton
-                    label="Compartir por WhatsApp"
-                    iconClassName="h-5 w-5"
-                    className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-emerald-400 px-6 text-sm font-bold text-slate-950 transition hover:bg-emerald-300"
-                  />
                   <Link
                     href="#catalogo"
                     className="inline-flex h-12 items-center justify-center rounded-full border border-white/30 px-6 text-sm font-bold text-white transition hover:border-white/60 hover:bg-white/10"

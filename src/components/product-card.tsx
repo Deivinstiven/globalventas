@@ -45,21 +45,21 @@ export function ProductCard({ product }: { product: Product }) {
             <div className="flex items-center justify-between gap-3">
               <div>
                 <p className="text-sm font-semibold text-emerald-600">
-                  Consultar precio
+                  Quiero comprar
                 </p>
                 <p className="mt-1 text-xs text-slate-400">
-                  Disponibilidad por confirmar
+                  Consulta precio y disponibilidad
                 </p>
               </div>
               <a
                 href={whatsappUrl(product)}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Consultar ${product.name} por WhatsApp`}
+                aria-label={`Comprar ${product.name} por WhatsApp`}
                 className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
               >
                 <WhatsAppIcon className="h-4 w-4" />
-                WhatsApp
+                Comprar
               </a>
             </div>
           ) : (
@@ -80,11 +80,11 @@ export function ProductCard({ product }: { product: Product }) {
                 href={whatsappUrl(product)}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Consultar ${product.name} por WhatsApp`}
+                aria-label={`Comprar ${product.name} por WhatsApp`}
                 className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-emerald-500 text-sm font-semibold text-white transition hover:bg-emerald-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
               >
                 <WhatsAppIcon className="h-4 w-4" />
-                Consultar por WhatsApp
+                Quiero comprar
               </a>
             </div>
           )}
