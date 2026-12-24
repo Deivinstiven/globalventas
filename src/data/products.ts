@@ -1,3 +1,6 @@
+import { getProducts as getProductsFromSupabase, getCategories as getCategoriesFromSupabase } from '@/lib/supabase/products'
+
+// Mantener las categorías como fallback
 export const PRODUCT_CATEGORIES = [
   "Celulares",
   "Tablets",
@@ -46,6 +49,32 @@ export type Product = {
   featured?: boolean;
 };
 
+// Función para obtener productos dinámicamente desde Supabase
+export async function getProducts(): Promise<Product[]> {
+  const supabaseProducts = await getProductsFromSupabase()
+
+  return supabaseProducts.map((p) => ({
+    id: p.id,
+    name: p.name,
+    category: (p as any).categories?.name || 'Otros',
+    description: p.description || '',
+    price: p.price ? Number(p.price) : undefined,
+    oldPrice: p.old_price ? Number(p.old_price) : undefined,
+    sku: p.sku || undefined,
+    image: p.image_url || undefined,
+    accent: (p.accent as ProductAccent) || 'indigo',
+    cta: p.cta as 'whatsapp' || undefined,
+    featured: p.is_featured || false,
+  }))
+}
+
+// Función para obtener categorías dinámicamente desde Supabase
+export async function getCategories(): Promise<ProductCategory[]> {
+  const categories = await getCategoriesFromSupabase()
+  return categories.map((c) => c.name as ProductCategory)
+}
+
+// Datos estáticos como fallback (se mantienen para compatibilidad)
 export const products: Product[] = [
   {
     id: "alcatel-1041",

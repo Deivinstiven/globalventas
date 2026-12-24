@@ -3,12 +3,13 @@ import { ChatIcon, ShieldCheckIcon, SparklesIcon, TruckIcon } from "@/components
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { StorefrontHero } from "@/components/storefront-hero";
-import { PRODUCT_CATEGORIES, products } from "@/data/products";
+import { getProducts, getCategories } from "@/data/products";
 import Link from "next/link";
 
-const featuredProduct = products.find((product) => product.featured) ?? products[0];
-
-export default function Home() {
+export default async function Home() {
+  const products = await getProducts()
+  const categories = await getCategories()
+  const featuredProduct = products.find((product) => product.featured) ?? products[0]
   const benefits = [
     {
       icon: <SparklesIcon className="h-6 w-6" />,
@@ -49,7 +50,7 @@ export default function Home() {
         <StorefrontHero
           featuredProduct={featuredProduct}
           productCount={products.length}
-          categoryCount={PRODUCT_CATEGORIES.length}
+          categoryCount={categories.length}
         />
 
         <section id="beneficios" className="scroll-mt-24 bg-white py-16 lg:py-24">
@@ -111,7 +112,7 @@ export default function Home() {
             </div>
 
             <div className="mt-10">
-              <CatalogBrowser products={products} categories={PRODUCT_CATEGORIES} />
+              <CatalogBrowser products={products} categories={categories} />
             </div>
           </div>
         </section>
