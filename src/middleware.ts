@@ -43,12 +43,12 @@ export async function middleware(request: NextRequest) {
   )
 
   // Verificar autenticación para rutas de admin
-  if (request.nextUrl.pathname.startsWith('/admin')) {
+  if (request.nextUrl.pathname.startsWith('/panel-admin')) {
     // Redirigir a login si no está autenticado
-    if (request.nextUrl.pathname === '/admin/login') {
+    if (request.nextUrl.pathname === '/panel-admin/login') {
       const { data } = await supabase.auth.getUser()
       if (data.user) {
-        return NextResponse.redirect(new URL('/admin/dashboard', request.url))
+        return NextResponse.redirect(new URL('/panel-admin/dashboard', request.url))
       }
       return response
     }
@@ -56,7 +56,7 @@ export async function middleware(request: NextRequest) {
     // Proteger todas las rutas de admin excepto login
     const { data, error } = await supabase.auth.getUser()
     if (error || !data.user) {
-      return NextResponse.redirect(new URL('/admin/login', request.url))
+      return NextResponse.redirect(new URL('/panel-admin/login', request.url))
     }
 
     // Verificar que el usuario tenga permisos de admin
@@ -75,5 +75,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/admin/:path*'],
+  matcher: ['/panel-admin/:path*'],
 }

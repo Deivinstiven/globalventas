@@ -1,0 +1,3 @@
+https://globalventascatalogo-ad0bibjq6-deivins-projects.vercel.app/admin/login
+Usuario: admin@globalventas.com
+Contraseña: ventasadmin

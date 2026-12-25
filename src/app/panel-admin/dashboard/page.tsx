@@ -61,7 +61,7 @@ export default async function DashboardPage() {
           <h2 className="text-lg font-semibold text-slate-950">Acciones rápidas</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <a
-              href="/admin/products"
+              href="/panel-admin/products"
               className="flex items-center justify-between rounded-lg border border-slate-200 p-4 hover:border-indigo-300 hover:bg-slate-50"
             >
               <div>
@@ -71,7 +71,7 @@ export default async function DashboardPage() {
               <span className="text-slate-400">→</span>
             </a>
             <a
-              href="/admin/categories"
+              href="/panel-admin/categories"
               className="flex items-center justify-between rounded-lg border border-slate-200 p-4 hover:border-indigo-300 hover:bg-slate-50"
             >
               <div>
@@ -81,7 +81,7 @@ export default async function DashboardPage() {
               <span className="text-slate-400">→</span>
             </a>
             <a
-              href="/admin/settings"
+              href="/panel-admin/settings"
               className="flex items-center justify-between rounded-lg border border-slate-200 p-4 hover:border-indigo-300 hover:bg-slate-50"
             >
               <div>

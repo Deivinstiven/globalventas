@@ -122,6 +122,9 @@ CREATE POLICY "Categories are publicly viewable" ON public.categories
 CREATE POLICY "Service role can manage categories" ON public.categories
   FOR ALL USING (auth.role() = 'service_role');
 
+CREATE POLICY "Anon can read categories" ON public.categories
+  FOR SELECT USING (true);
+
 CREATE POLICY "Only admins can manage categories" ON public.categories
   FOR ALL USING (
     EXISTS (
@@ -136,6 +139,9 @@ CREATE POLICY "Products are publicly viewable" ON public.products
 
 CREATE POLICY "Service role can manage products" ON public.products
   FOR ALL USING (auth.role() = 'service_role');
+
+CREATE POLICY "Anon can read products" ON public.products
+  FOR SELECT USING (is_active = true);
 
 CREATE POLICY "Admins can manage all products" ON public.products
   FOR ALL USING (
