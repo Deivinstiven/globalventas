@@ -9,7 +9,7 @@ const navigation = [
   { label: "Catálogo", href: "#catalogo" },
   { label: "Beneficios", href: "#beneficios" },
   { label: "Contacto", href: "#contacto" },
-  { label: "Admin", href: "/panel-admin/dashboard" },
+  { label: "Admin", href: "/admin/dashboard" },
 ];
 
 export function SiteHeader() {

@@ -5,5 +5,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/panel-admin/:path*'],
+  matcher: ['/admin/:path*'],
 }

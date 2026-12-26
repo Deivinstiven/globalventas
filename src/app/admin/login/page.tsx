@@ -26,7 +26,7 @@ export default function LoginPage() {
       if (error) throw error
 
       if (data.user) {
-        router.push('/panel-admin/dashboard')
+        router.push('/admin/dashboard')
         router.refresh()
       }
     } catch (err: any) {

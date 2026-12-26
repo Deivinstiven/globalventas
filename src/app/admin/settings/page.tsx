@@ -46,7 +46,7 @@ export default function SettingsPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 items-center justify-between">
             <div className="flex items-center gap-4">
-              <a href="/panel-admin/dashboard" className="text-slate-600 hover:text-slate-950">
+              <a href="/admin/dashboard" className="text-slate-600 hover:text-slate-950">
                 ← Dashboard
               </a>
               <h1 className="text-xl font-bold text-slate-950">Configuración</h1>
