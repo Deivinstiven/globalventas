@@ -1,0 +1,11 @@
+# Archivos temporales de desarrollo
+*.log
+.env*
+node_modules/.cache
+.next
+.vercel
+
+# Archivos de configuración local
+.git
+.vscode
+.idea
